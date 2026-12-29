@@ -86,14 +86,14 @@ small { font-size: .9375rem; color: var(--suave); }
 .necesidades h2 { scroll-margin-top: 2rem; }
 .necesidades .cabeza, .grupo .cabeza, .cuentas .cabeza { align-self: start; position: sticky; top: 8rem; }
 .necesidades li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .35rem 2rem; padding-block: 1.5rem 1.4rem; border-bottom: 1px solid var(--linea); }
-.necesidades li:first-child { padding-top: 0; }
+.necesidades li:first-child { margin-top: -1.5rem; }
 .necesidades li > a:first-child { grid-column: 1 / -1; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); font-weight: 650; line-height: 1.25; color: var(--marino); text-decoration-color: transparent; }
 .necesidades li > a:first-child:hover { text-decoration-color: currentColor; }
 .necesidades li > a:first-child::after { content: ""; position: absolute; inset: 0; }
 .necesidades li .tel { position: relative; align-self: end; padding: .5rem 0; }
 .necesidades li p { color: var(--suave); }
-.necesidades li, .docs li, .proyectos tbody tr { transition: background-color .25s; }
-.necesidades li:hover, .cuerpo .docs li:hover, .cuentas .docs li:hover, .tabla .proyectos tbody tr:hover { background: var(--cal); }
+.necesidades li, .docs li, .proyectos tbody tr { transition: background-color .25s, box-shadow .25s; }
+.necesidades li:hover, .cuerpo .docs li:hover, .cuentas .docs li:hover, .tabla .proyectos tbody tr:hover { background: var(--cal); box-shadow: -1rem 0 var(--cal), 1rem 0 var(--cal); }
 
 .bloque-ramas { padding-block: 0 var(--hueco); }
 .bloque-ramas .cabeza { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
@@ -142,19 +142,24 @@ figcaption { margin-top: .7rem; font-size: 1rem; line-height: 1.45; color: var(-
 .origen .texto { padding-block: var(--hueco); }
 
 /* antes y hoy: sin JavaScript queda solo la foto antigua */
-.comparar { --corte: 40%; }
+.comparar { --corte: 68%; --pie: 0rem; }
+main { overflow-x: clip; } /* lo que entra de lado no ensancha la página */
 .comparar .hoy, .epoca { display: none; }
 .comparar.viva .hoy { display: inline; }
-.comparar.viva img.hoy { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 0; clip-path: inset(0 0 0 var(--corte)); }
+.comparar.viva img.hoy { position: absolute; inset: 0; height: calc(100% - var(--pie)); object-fit: cover; object-position: 50% 0; clip-path: inset(0 0 0 var(--corte)); }
 .comparar.viva .epoca { display: block; position: absolute; inset: 0; padding: 1rem 1rem 1rem var(--lado); pointer-events: none; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
 .comparar.viva .epoca.hoy { text-align: right; clip-path: inset(0 0 0 var(--corte)); }
 .epoca b { display: inline-block; padding: .3rem .7rem .2rem; background: var(--marino); font-weight: 600; }
-.comparar.viva::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 var(--corte); width: 4px; margin-left: -2px; background: var(--albero); }
-.comparar.viva::after { content: "‹ ›" / ""; position: absolute; z-index: 1; left: var(--corte); top: 50%; display: grid; place-content: center; width: 3.25rem; height: 3.25rem; margin: -1.625rem 0 0 -1.625rem; border-radius: 50%; background: var(--albero); color: var(--marino); font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.comparar.viva::before { content: ""; position: absolute; z-index: 1; inset: 0 auto var(--pie) var(--corte); width: 4px; margin-left: -2px; background: var(--albero); }
+.comparar.viva::after { content: "‹ ›" / ""; position: absolute; z-index: 1; left: var(--corte); top: calc(50% - var(--pie) / 2); display: grid; place-content: center; width: 3.25rem; height: 3.25rem; margin: -1.625rem 0 0 -1.625rem; border-radius: 50%; background: var(--albero); color: var(--marino); font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .comparar:has(:focus-visible)::after { outline: 3px solid #fff; outline-offset: 3px; }
 .comparar input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .comparar figcaption { z-index: 1; pointer-events: none; }
-@media (max-width: 56rem) { .comparar.viva .epoca { padding-inline: var(--margen); } }
+@media (max-width: 56rem) {
+  .comparar.viva { --pie: 2.75rem; padding-bottom: var(--pie); }
+  .comparar.viva .epoca { top: auto; bottom: calc(var(--pie) + 1rem); padding: 0 var(--margen); }
+  .comparar.viva figcaption { left: 0; bottom: .5rem; padding-inline: var(--margen); font-size: .875rem; }
+}
 .origen h2, .origen a { color: #fff; }
 .origen .texto p { margin-top: 1.25rem; }
 
