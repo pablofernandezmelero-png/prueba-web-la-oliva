@@ -250,6 +250,8 @@ main { overflow-x: clip; } /* lo que entra de lado no ensancha la página */
 .prosa figure { margin-block: 2.5rem; }
 .resumen dt { font-weight: 700; color: var(--marino); }
 .completo summary { display: inline-block; padding: .85rem 1.4rem .7rem; border: 2px solid var(--marino); border-radius: 4px; color: var(--marino); font-weight: 700; line-height: 1.25; cursor: pointer; }
+.completo summary::after { content: " +"; }
+.completo[open] summary::after { content: " −"; }
 .completo summary:hover { background: var(--marino); color: #fff; }
 .completo > * + * { margin-top: 1.15rem; }
 .completo > h2 { margin-top: 3.25rem; font-size: clamp(1.55rem, 1.3rem + .9vw, 2.05rem); }
@@ -432,7 +434,10 @@ figcaption b { color: var(--tinta); font-weight: 600; }
 
 @media print {
   .cuerpo { display: block; padding-block: 2rem; }
-  .cabecera nav, .menu, .pie, aside, .video, .videos, .galeria, .formulario, .acciones, .completo summary { display: none; }
+  .cabecera nav, .menu, .pie .mapa, .pie-final, .boton.claro, aside, .video, .videos, .galeria, .formulario, .completo summary { display: none; }
+  .boton { padding: 0; border: 0; background: none; color: #000; }
+  .pie, .pie .marca { background: none; color: #000; }
+  .pie-datos { break-inside: avoid; }
   .cabecera, .titular, .apertura, .origen { background: none; color: #000; position: static; }
   .cabecera a, h1, h2, .origen a { color: #000 !important; }
   .comparar.viva .hoy, .comparar.viva .epoca, .comparar input, .comparar.viva::before, .comparar.viva::after { display: none; }
