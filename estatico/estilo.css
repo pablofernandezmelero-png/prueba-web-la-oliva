@@ -125,10 +125,15 @@ figcaption { margin-top: .7rem; font-size: 1rem; line-height: 1.45; color: var(-
 .proyectos tbody th { width: 36%; font-weight: 650; }
 .proyectos th a { display: inline-block; padding-block: .3rem; margin-block: -.3rem; }
 .proyectos td { font-size: 1.0625rem; }
+.proyectos th small { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 400; color: var(--suave); }
 
 .galeria img, .cartel img, aside figure img, .video video { border-radius: 6px; }
 
 .calle { padding-block: var(--hueco); }
+.ideario { background: var(--cal); }
+.ideario .ancho { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: var(--hueco); }
+.ideario h2 { font-size: clamp(1.55rem, 1.3rem + .9vw, 2.05rem); }
+.ideario p { margin-top: .9rem; }
 .rotulo { margin-block: clamp(1.75rem, 3.5vw, 3rem); padding: clamp(1.6rem, 3.6vw, 3.4rem) clamp(1.25rem, 4vw, 4rem) clamp(1.3rem, 3vw, 2.9rem); border: clamp(5px, .7vw, 10px) solid var(--marino); outline: 2px solid var(--marino); outline-offset: clamp(-20px, -1.3vw, -12px); color: var(--marino); font-size: clamp(2rem, 5.7vw, 5.1rem); font-weight: 750; line-height: 1; letter-spacing: -.02em; }
 .rotulo span { display: block; margin-bottom: .35em; font-size: .4em; font-weight: 500; letter-spacing: 0; }
 .calle dl { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); }
