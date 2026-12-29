@@ -17,6 +17,16 @@ menu.addEventListener("focusout", (e) => {
   if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
 });
 
+// Antes y hoy: la barra descubre una foto sobre la otra.
+for (const c of document.querySelectorAll(".comparar")) {
+  const barra = c.querySelector("input");
+  c.classList.add("viva");
+  barra.hidden = false;
+  barra.addEventListener("input", () => {
+    c.style.setProperty("--corte", `${barra.value}%`);
+  });
+}
+
 // Formularios: componen un correo o un WhatsApp. Nada se envía ni se guarda aquí.
 function fallo(c) {
   if (c.type === "checkbox") return c.checked ? "" : "Marca esta casilla para poder seguir.";
