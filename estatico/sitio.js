@@ -22,9 +22,16 @@ for (const c of document.querySelectorAll(".comparar")) {
   const barra = c.querySelector("input");
   c.classList.add("viva");
   barra.hidden = false;
-  barra.addEventListener("input", () => {
+  let previo;
+  const pinta = () => {
     c.style.setProperty("--corte", `${barra.value}%`);
-  });
+    barra.setAttribute("aria-valuetext", `${barra.value} % de la foto antigua`);
+  };
+  barra.addEventListener("input", pinta);
+  // un dedo que solo baja por la página no debe mover la barra
+  barra.addEventListener("pointerdown", () => { previo = barra.value; });
+  barra.addEventListener("pointercancel", () => { barra.value = previo; pinta(); });
+  window.addEventListener("pageshow", pinta); // al volver atrás, el navegador recuerda el valor
 }
 
 // Formularios: componen un correo o un WhatsApp. Nada se envía ni se guarda aquí.
